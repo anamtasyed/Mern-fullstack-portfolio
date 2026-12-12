@@ -214,6 +214,97 @@
   margin-top: 1.25rem;
 }
 
+.page-section,
+.contact-container {
+  max-width: 1080px;
+  width: calc(100% - 2.5rem);
+  margin: 2.25rem auto;
+}
+
+.page-section {
+  min-height: 60vh;
+  padding: 2.25rem;
+  border: 1px solid #e1e7f1;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+.page-section h1,
+.section-header h1 {
+  color: #0f172a;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.section-header p {
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.contact-info,
+.contact-form {
+  border: 1px solid #e1e7f1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+  padding: 1.75rem;
+}
+
+.contact-info h2,
+.contact-form h2 {
+  color: #0f172a;
+  margin-top: 0;
+}
+
+.contact-info p,
+.contact-form label {
+  color: #64748b;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 0.45rem;
+  border: 1px solid #d8e0ec;
+  border-radius: 8px;
+  padding: 0.78rem 0.9rem;
+  color: #0f172a;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #1e3a8a;
+  outline: 3px solid rgba(30, 58, 138, 0.1);
+}
+
 
 .projects-container {
   display: grid;
@@ -270,8 +361,15 @@
 @media (max-width: 900px) {
   .services-grid,
   .projects-container,
-  .education-details {
+  .education-details,
+  .contact-container,
+  .hero {
     grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    gap: 2rem;
   }
 }
 

@@ -1,4 +1,5 @@
 import {Link} from "react-router-dom";
+import myLogo from "./my_logo.png"
 
 function Home() {
     const skills = [
@@ -9,22 +10,25 @@ function Home() {
         "React",
         "SQL",
         "Machine Learning",
+        "RAG Systems",
+        "HuggingFace",
         "Git & GitHub"
     ];
+
     return (
         <main className="home-page">
             <section className="hero">
                 <div className="hero-content">
                   <img
-                    src="/public.tsx/Logo.png"
-                    alt="Syeda Anamta Aziz logo"
+                    src={myLogo}
+                    alt="Syeda Anamta Aziz Logo"
                     className="hero-logo-image"
                   />
-                  <p className="hero-eyebrow">WELCOME TO MY PORTFOLIO</p>
-                  <h1>Hi, I'm <span>Syeda Anamta!</span></h1>
+                  <h1>Welcome To My Portfolio</h1>
                   <p className="hero-description">
-                     Software Engineering Technology — Artificial Intelligence student at Centennial College,
-                     focused on software development, machine learning, and modern web technologies.
+                     Hi! I am Anamta, studying Software Engineering Technology — Artificial Intelligence from Centennial College.
+                     I enjoy building practical software solutions, exploring machine learning and AI technologies, and modern web applications. 
+                     I am passionate about contimuous learning, solving real-world problems, and turning innovative meaningful technology. 
                   </p>
                   <div className="hero-buttons">
                      <Link to="/about" className="primary-button">About Me</Link>
@@ -56,7 +60,7 @@ function Home() {
             <section className="home-technologies">
                 <h2>Technologies & Tools</h2>
 
-                <p>Continuously learning and developing my technical skills.</p>
+                <p>Building practical skills through hands-on projects and exploring technologies in software engineering and artificial intelligence.</p>
                 <div className="technology-tags">
                     {skills.map((skill) => (
                         <span key={skill}>{skill}</span>

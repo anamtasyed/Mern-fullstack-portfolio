@@ -4,14 +4,10 @@ function Education() {
   return (
     <section className="education-page">
       <div className="education-heading">
-        <p className="section-label">My background</p>
 
-        <h1>Education</h1>
+        <h2>My Educational Background</h2>
 
-        <p>
-          My education is helping me build a strong foundation in software
-          engineering, programming, and artificial intelligence.
-        </p>
+        <h4>Developing technical expertise through academic learning and hand-on projects.</h4>
       </div>
 
       <div className="education-card">
@@ -60,7 +56,7 @@ function Education() {
 
           <h3>Angela Yu</h3>
           <p>
-            Developed practical skills in building complete web applications,
+            Gained practical skills in building complete web applications,
             from responsive interfaces to server-side functionality. Completed through Udemy.
           </p>
         </div>

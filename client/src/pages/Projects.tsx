@@ -13,7 +13,7 @@ interface Project {
 const projects: Project[] = [
   {
     title: "AI-Assisted Publishing Pipeline",
-    image: "/public.tsx/publishing-pipeline.png",
+    image: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1200&q=85",
     description:
       "An AI-assisted pipeline for organizing and transforming archived blog content into structured published works.",
     role: "Contributor",
@@ -33,7 +33,7 @@ const projects: Project[] = [
   },
   {
     title: "ML-Based Firewall",
-    image: "/public.tsx/ml-firewall.svg",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
     description:
       "A machine learning system designed to detect suspicious network traffic.",
     role: "ML Developer",

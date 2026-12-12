@@ -68,7 +68,7 @@
     width: 100%;
     margin-top: 4px;
     padding: 13px;
-    background: navy;
+    background: #1e3a8a;
     color: white;
     border: none;
     border-radius: 7px;
@@ -77,7 +77,7 @@
     cursor: pointer;
 }
 .auth-submit-button:hover {
-    background: grey;
+    background: #172554;
 }
 .auth-submit-button:disabled {
     opacity: 0.6;

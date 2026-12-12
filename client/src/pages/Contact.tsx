@@ -1,14 +1,41 @@
-import type { FormEvent } from "react";
+import { useState, type FormEvent, type ChangeEvent } from "react";
+import api from "../services/api";
+import "./pages.css";
 
 function Contact() {
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        message: ""
+    });
+    const [status, setStatus] = useState("");
+
+    function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+        setFormData({
+            ...formData,
+            [event.target.name]: event.target.value
+        });
+    }
+
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        setStatus("");
+        try {
+            await api.post("/contacts", {
+                ...formData,
+                subject: "Portfolio website message",
+                phone: ""
+            });
+            setStatus("Your message has been sent.");
+            setFormData({ name: "", email: "", message: "" });
+        } catch (error) {
+            setStatus(error instanceof Error ? error.message : "Unable to send your message.");
+        }
     }
 
     return (
         <section className="page-section">
             <div className="section-header">
-                <p>Get In Touch </p>
                 <h1>Contact Me</h1>
             </div>
             <div className="contact-container">
@@ -16,7 +43,7 @@ function Contact() {
                     <h2>Let's Connect</h2>
                     <p>I would love to hear from you. Feel free to reach out if you have any questions, opportunities, or would like to connect. </p>
                     <p>
-                        <strong>Email:</strong> your-email@example.com
+                        <strong>Email:</strong> saziz43@my.centennialcollege.ca
                     </p>
                     <p>
                         <strong>Location:</strong> Toronto, Ontario, Canada
@@ -30,6 +57,8 @@ function Contact() {
                                id="name"
                                name="name"
                                placeholder="Enter your name"
+                               value={formData.name}
+                               onChange={handleChange}
                                required
                             />
                         <label htmlFor="email">Email</label>
@@ -37,6 +66,8 @@ function Contact() {
                                id="email"
                                name="email"
                                placeholder="Enter your email"
+                               value={formData.email}
+                               onChange={handleChange}
                                required
                             />
                         <label htmlFor="message">Message</label>
@@ -44,8 +75,12 @@ function Contact() {
                                   name="message"
                                   rows={5}
                                   placeholder="Enter your message"
+                                  value={formData.message}
+                                  onChange={handleChange}
+                                  required
                         ></textarea>
                         <button type="submit">Send Message</button>
+                        {status && <p className="form-status">{status}</p>}
 
                     </form>
                 </div>

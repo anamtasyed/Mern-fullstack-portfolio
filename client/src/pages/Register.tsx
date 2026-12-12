@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import api from "../services/api";
 import "./login.css";
 
 function Register() {
@@ -36,21 +37,13 @@ function Register() {
 
     try {
       setLoading(true);
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/auth/signup`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...formData,
-            username: `${formData.firstName.trim()} ${formData.lastName.trim()}`
-          })
-        }
-      );
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.message || "Registration failed.");
-      }
+      const data = await api.post<{
+        token: string;
+        user: { _id: string; username?: string; email: string; role: "Admin" | "User" };
+      }>("/auth/signup", {
+        ...formData,
+        username: `${formData.firstName.trim()} ${formData.lastName.trim()}`
+      });
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));

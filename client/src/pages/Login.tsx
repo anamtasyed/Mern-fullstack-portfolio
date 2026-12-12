@@ -1,5 +1,6 @@
 import {useState, type FormEvent, type ChangeEvent } from "react";
 import {Link, useNavigate } from "react-router-dom";
+import api from "../services/api";
 import "./login.css";
 
 interface User {
@@ -33,21 +34,10 @@ function Login() {
         }
         try {
             setLoading(true);
-            const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/auth/signin`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(formData)
-
-                }
-            );
-            const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed.");
-            }
+            const data = await api.post<{
+                token: string;
+                user: User;
+            }>("/auth/signin", formData);
             // Save JWT token 
             localStorage.setItem("token", data.token);
 
