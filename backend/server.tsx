@@ -1,19 +1,19 @@
 import dotenv from "dotenv";
-import {fileURLToPath} from "url";
+import { fileURLToPath } from "url";
 import path from "path";
 
 const backendEnvPath = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    ".env"
+  path.dirname(fileURLToPath(import.meta.url)),
+  ".env"
 );
-dotenv.config({path: backendEnvPath});
+dotenv.config({ path: backendEnvPath });
 
 import express from "express";
 import cors from "cors";
 
-import connectDB from "./config/db"; // database connection
+import connectDB from "./config/db";
 
-// import API routes
+// API routes
 import authRoutes from "./routes/auth.routes";
 import educationRoutes from "./routes/education.routes";
 import projectRoutes from "./routes/project.routes";
@@ -22,74 +22,75 @@ import contactRoutes from "./routes/contact.routes";
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+
 const allowedOrigins = [
-    CLIENT_URL,
-    "http://127.0.0.1:5173",
-    "chrome-extension://okonkfbibmnmlpcookfdplminfemfhgf",
+  CLIENT_URL,
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://anamta-dev-portfolio.netlify.app",
+  "chrome-extension://okonkfbibmnmlpcookfdplminfemfhgf",
 ];
 
 // Middleware
-
 app.use(
-    cors({
-      origin: (origin, callback) => {
-        console.log("Request Oirgin:", origin);
-
-          if (!origin || allowedOrigins.includes(origin)) {
-              callback(null, true);
-          } else {
-              callback(new Error("Origin not allowed"));
-          }
-      },
-      methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-      allowedHeaders: ["Content-Type", "Authorization"]
-   })
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Origin not allowed"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
 );
 
 app.use(express.json());
 
+// Health check
 app.get("/api/health", (_req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Portfolio API is running successfully."
-    });
+  res.status(200).json({
+    success: true,
+    message: "Portfolio API is running successfully.",
+  });
 });
-// API Routes
-app.use("/api/auth", authRoutes); // Authentication routes
+
+// API routes
+app.use("/api/auth", authRoutes);
 app.use("/api/education", educationRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/contacts", contactRoutes);
 
-// 404 Not Found Handler 
+// 404 handler
 app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: `Route not found: ${req.method} ${req.originalUrl}`
-        
-    });
-});  
-// Start server 
-const startServer = async(): Promise<void> => {
-     try{
-        // connect to MongoDB first
-        await connectDB();
-        // Start Express server 
-        app.listen(PORT, () => {
-            console.log("--------------------------------");
-            console.log("Portfolio Backend Started");
-            console.log(`Server: http://localhost:${PORT}`);
-            console.log(`Frontend: ${CLIENT_URL}`);
-            console.log(`Health: http://localhost:${PORT}/api/health`);
-            console.log("---------------------------------");
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+});
 
-        });
-     } catch (error) {
-           console.error("Unable to start server: ", error);
-           process.exit(1);
-     }
+// Start server
+const startServer = async (): Promise<void> => {
+  // Open the port first so Render detects it
+  app.listen(PORT, () => {
+    console.log("--------------------------------");
+    console.log("Portfolio Backend Started");
+    console.log(`Server: http://localhost:${PORT}`);
+    console.log(`Frontend: ${CLIENT_URL}`);
+    console.log(`Health: http://localhost:${PORT}/api/health`);
+    console.log("--------------------------------");
+  });
+
+  try {
+    await connectDB();
+    console.log("MongoDB connected");
+  } catch (error) {
+    console.error("Unable to connect to MongoDB:", error);
+    process.exit(1);
+  }
 };
 
-// Start application
 startServer();
-export default app;
 
+export default app;
