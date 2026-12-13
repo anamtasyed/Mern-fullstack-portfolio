@@ -8,13 +8,13 @@ const router = Router();
 // Authenticated users can view contacts
 router.get("/", authMiddleware, getContacts);
 
-// Authenticated users can create contacts
-router.post("/", authMiddleware, createContact);
+// Public visitors can submit contact messages
+router.post("/", createContact);
 
 // Authenticated users can update contacts
 router.put("/:id", authMiddleware, updateContact);
 
 // Authenticated users delete contacts
-router.delete("/id", authMiddleware, deleteContact);
+router.delete("/:id", authMiddleware, deleteContact);
 
 export default router;
